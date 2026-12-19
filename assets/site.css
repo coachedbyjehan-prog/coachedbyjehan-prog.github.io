@@ -48,10 +48,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--vink);outline-offs
 .band.ink .card{background:#1c1e27;border-color:#2c2e3a;color:#f1f0ec}
 .ticks,.crosses,.list{list-style:none;margin:0;padding:0}
 .ticks li,.crosses li{position:relative;padding:0 0 14px 30px}
-.ticks li::before,.crosses li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border-radius:50%;background:var(--coral)}
+.ticks li::before,.crosses li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border-radius:50%;background:var(--vink)}
+.band.ink .ticks li::before,.band.ink .crosses li::before{background:var(--coral)}
 .crosses li::before{border-radius:3px;background:var(--mute);transform:rotate(45deg);width:11px;height:11px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.steps li{counter-increment:s;border-top:4px solid var(--coral);padding-top:14px}
+.steps li{counter-increment:s;border-top:4px solid var(--vink);padding-top:14px}
 .steps li::before{content:counter(s);font:800 40px "Archivo",sans-serif;color:var(--vink);display:block;line-height:1}
 .steps b{display:block;margin:8px 0 4px}.steps span{color:var(--mute);font-size:15px}
 .case .tag{font-size:13px;color:var(--mute)}.case .q{font-style:italic}
