@@ -34,7 +34,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--vink);outline-offs
 .photo{aspect-ratio:4/4.3;background:#1e2030;display:grid;place-items:center;position:relative}
 .photo svg{width:58%;fill:#2c2f45;align-self:end}.photo span{position:absolute;left:16px;right:16px;bottom:16px;font-size:13px}
 .portrait figcaption{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 22px;color:#c9cad6;font-size:14px;line-height:1.4}.portrait figcaption div{display:flex;flex-direction:column;gap:4px}
-.portrait figcaption b{font:800 clamp(20px,2vw,26px)/1.1 "Archivo",sans-serif;color:var(--coral);white-space:nowrap}.rgrid .case .tag{display:none}.band.ink .big{color:var(--coral);margin-bottom:2px}.per{font-size:14px;opacity:.8;margin-top:0}
+.portrait figcaption b{font:800 clamp(20px,2vw,26px)/1.1 "Archivo",sans-serif;color:var(--coral);white-space:nowrap}.rgrid .case .tag{display:none}.band.ink .big{color:var(--coral);margin-bottom:2px}.card h2{font-size:clamp(22px,2.2vw,28px)}.per{font-size:14px;opacity:.8;margin-top:0}
 .proof{padding:22px 0;background:var(--deep);color:#d9dae3}
 .proof-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;font-size:14px}
 .proof p{margin:0}.proof b{display:block;color:#fff;font-size:15px}
