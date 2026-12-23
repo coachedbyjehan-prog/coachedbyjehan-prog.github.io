@@ -15,7 +15,7 @@ header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1p
 .logo i{display:block;width:18px;height:18px;border-radius:50%;background:conic-gradient(#f2c14e 0 50%,#7000ff 0);box-shadow:0 0 0 2px #fff inset}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 20px}.ba figure{margin:0;border-radius:16px;overflow:hidden;background:var(--deep)}.ba img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}.ba figcaption{padding:8px 12px;font-weight:700;color:#fff;font-size:14px}.ba figure:last-child figcaption{color:#f2c14e}
-nav.main{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.main{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav.main a{flex:0 0 auto}
 nav.main a{text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px;color:var(--mute)}
 nav.main a:hover,nav.main a[aria-current]{color:var(--ink);background:var(--field2)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--coral);color:#1b1300;font-weight:700;text-decoration:none;font-size:16px}
