@@ -1,0 +1,4 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>widths</title><style>body{margin:0;background:#888;display:flex;gap:10px;padding:10px;align-items:flex-start;font:12px system-ui}div{display:flex;flex-direction:column}iframe{border:0;background:#fff}</style></head><body><script>
+const Q=new URLSearchParams(location.search),ps=(Q.get('ps')||'/').split(','),ws=(Q.get('w')||'440').split(',').map(Number),h=Q.get('h')||'2400';
+for(const p of ps)for(const w of ws){const d=document.createElement('div');d.textContent=p+' '+w;const f=document.createElement('iframe');f.src=p+(p.includes('?')?'&':'?')+'r='+Date.now();f.width=w;f.height=h;d.append(f);document.body.append(d)}
+</script></body></html>
