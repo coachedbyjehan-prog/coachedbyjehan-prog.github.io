@@ -63,7 +63,7 @@ async function run(){
     f.style.height='800px';
   }
   // every single width, header and sideways scroll only
-  await load('/');const doc=f.contentDocument,win=f.contentWindow,st=doc.createElement('style');st.textContent=css;doc.head.append(st);await doc.fonts.ready;
+  await load(Q.get('sweep')||'/');const doc=f.contentDocument,win=f.contentWindow,st=doc.createElement('style');st.textContent=css;doc.head.append(st);await doc.fonts.ready;
   for(let w=300;w<=1000;w++){f.style.width=w+'px';await wait(6);
     const it=[...doc.querySelectorAll('header.top .wm,header.top .hcta,header.top .mnav summary,header.top nav.main')].filter(e=>vis(e,win)).map(e=>({e,b:e.matches('.wm')?textBox(e,doc):e.getBoundingClientRect()}));
     for(let i=0;i<it.length;i++)for(let j=i+1;j<it.length;j++)if(it[i].b.right>it[j].b.left+1&&it[j].b.right>it[i].b.left+1)add('HEADER SWEEP','OVERLAP',name(it[i].e)+' <> '+name(it[j].e),w);
