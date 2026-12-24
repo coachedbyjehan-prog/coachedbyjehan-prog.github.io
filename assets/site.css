@@ -121,7 +121,7 @@ h1{font-size:34px}.hero.sub h1{font-size:29px}h1 span{font-size:18px;margin-top:
 .mnav[open] .bars{background:transparent}.mnav[open] .bars::before{top:0;transform:rotate(45deg)}.mnav[open] .bars::after{top:0;transform:rotate(-45deg)}
 .mnav nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(20,16,40,.12);padding:8px 20px 20px;display:grid}
 .mnav nav a:not(.btn){display:block;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:17px}
-.mnav nav a[aria-current]{color:var(--vink)}.mnav nav .btn{margin-top:16px;justify-content:center}
+.mnav nav a[aria-current]{color:var(--vink)}.mnav nav .btn{margin-top:16px;justify-content:center;min-height:50px;font-size:17px}
 .cta-band{background:var(--field);color:#fff;text-align:center}.cta-band .wrap{max-width:720px}.cta-band p{color:#efe7ff}.cta-band .small{color:#efe7ff;margin-top:14px}.cta-band .small a{color:#fff}
 .sources{font-size:14px;color:var(--mute);padding-left:20px}.sources li{margin-bottom:8px}sup a{text-decoration:none;color:var(--vink);font-weight:700}
 sup{line-height:0}
