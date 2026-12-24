@@ -7,7 +7,7 @@
 :root{color-scheme:only light;--bg:#fbfaf7;--ink:#15161b;--mute:#55565e;--panel:#ffffff;--line:#e3e1db;--field:#7000ff;--vink:#7000ff;--field2:#f1eaff;--coral:#f2c14e;--deep:#16121f}
 html{background:#fbfaf7}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}p,li,dd{overflow-wrap:break-word}
 h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em;text-wrap:balance}.lede,.prose p{text-wrap:pretty}
 h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}h1 span{display:block;font:600 clamp(19px,2vw,24px)/1.35 "Inter",system-ui,sans-serif;margin-top:16px;max-width:34ch}h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}h3{font-size:19px;font-weight:700;line-height:1.25}
 p{margin:0 0 1em}a{color:inherit}img{max-width:100%}
@@ -105,7 +105,7 @@ h1{font-size:34px}.hero.sub h1{font-size:29px}h1 span{font-size:18px;margin-top:
 .proof{padding:18px 0}.proof-in{gap:14px 16px;font-size:15px}.proof b{font-size:16px}
 .portrait{max-width:320px;margin:0 auto;width:100%}.portrait figcaption{padding:14px 16px;gap:12px;font-size:15px}.portrait figcaption b{font-size:19px}
 .ba{margin-left:auto;margin-right:auto;gap:8px}.ba figcaption{padding:8px 10px;font-size:15px}
-.case dl,.facts dl{font-size:16px}.faq summary{font-size:17px;padding:14px 36px 14px 0}.faq p{font-size:16px}
+.case dl,.facts dl{font-size:16px;grid-template-columns:minmax(0,1fr);gap:2px}.facts dt{font-size:14px;margin-top:10px}.facts dt:first-child{margin-top:0}main .btn{width:100%;justify-content:center;min-height:52px}.faq summary{font-size:17px;padding:14px 36px 14px 0}.faq p{font-size:16px}
 .list li{padding:0}.list li a,.list li span{display:block;padding:16px 0}
 .callout{padding:18px}.callout p{margin:0}.callout .btn{margin-top:14px}
 .per{font-size:15px}.big{font-size:30px}
