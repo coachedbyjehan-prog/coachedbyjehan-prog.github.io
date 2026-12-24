@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Layout audit</title>
+<style>body{font:14px/1.5 system-ui;margin:16px;background:#fff;color:#111}pre{white-space:pre-wrap}iframe{border:1px solid #999;display:block;height:800px;background:#fff}#shot{width:1px}</style></head><body>
+<h1>Layout audit</h1><p id="state">running</p><pre id="out"></pre><iframe id="f" title="page under test"></iframe>
+<script>
+const Q=new URLSearchParams(location.search);
+const PAGES=(Q.get('pages')||'/,/programs/,/results/,/meet-jehan/,/safe-space/,/faq/,/guides/,/guides/fat-loss-gay-men-over-30-india/,/guides/training-when-you-work-late/,/guides/eating-out-indian-food-fat-loss/,/contact/,/refund/,/terms/,/privacy-policy/,/medical-disclaimer/,/404.html').split(',');
+const PHONE=[320,344,360,375,384,390,393,402,412,420,428,430,431,432,436,440,444,448,456,470,480,500,520,540,560,561];
+const WIDE=[600,640,700,768,820,899,900,901,960,1024,1100,1180,1280,1366,1440,1920];
+const f=document.getElementById('f'),out=document.getElementById('out'),state=document.getElementById('state');
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),found=new Map();
+function add(page,kind,what,w){const k=page+' | '+kind+' | '+what;if(!found.has(k))found.set(k,[]);found.get(k).push(w)}
+function name(e){return (e.tagName.toLowerCase()+(e.className&&typeof e.className==='string'?'.'+e.className.trim().replace(/\s+/g,'.'):'')+' "'+(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,40)+'"')}
+function load(p){return new Promise(r=>{f.onload=()=>r();f.src=p})}
+function vis(e,win){const s=win.getComputedStyle(e),b=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0&&b.width>0&&b.height>0}
+function textBox(e,doc){const r=doc.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();return b}
+function lum(c){const a=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function rgb(s){const m=s.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]}
+function bgOf(e,win){for(;e;e=e.parentElement){const c=rgb(win.getComputedStyle(e).backgroundColor);if(c.length<4||c[3]>.95)return c.slice(0,3)}return[255,255,255]}
+function check(page,w){
+  const doc=f.contentDocument,win=f.contentWindow,vw=doc.documentElement.clientWidth;
+  if(doc.documentElement.scrollWidth>vw+1)add(page,'PAGE SCROLLS SIDEWAYS',String(doc.documentElement.scrollWidth-vw)+'px',w);
+  const leaves=[...doc.querySelectorAll('body *')].filter(e=>!['SCRIPT','STYLE','SOURCE','TITLE','PICTURE'].includes(e.tagName)&&vis(e,win)&&!e.closest('.skip')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+  const boxes=leaves.map(e=>({e,b:textBox(e,doc)}));
+  for(const{e,b}of boxes){
+    if(b.right>vw+1||b.left<-1)add(page,'TEXT RUNS OFF SCREEN',name(e),w);
+    const box=e.getBoundingClientRect();
+    if(win.getComputedStyle(e).display!=='inline'&&(b.right>box.right+1.5||b.left<box.left-1.5))add(page,'TEXT WIDER THAN ITS BOX',name(e),w);
+    const fs=parseFloat(win.getComputedStyle(e).fontSize);if(w<=560&&fs<14&&e.tagName!=='SUP'&&!e.closest('sup'))add(page,'SMALL TEXT '+fs+'px',name(e),w);
+    const L1=lum(rgb(win.getComputedStyle(e).color).slice(0,3)),L2=lum(bgOf(e,win)),r=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
+    if(r<4.5)add(page,'LOW CONTRAST '+r.toFixed(1),name(e),w);
+  }
+  const solid=[...boxes,...[...doc.querySelectorAll('.btn,.mnav summary,img')].filter(e=>vis(e,win)).map(e=>({e,b:e.getBoundingClientRect()}))];
+  const head=doc.querySelector('header.top');
+  for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++){
+    const A=solid[i],B=solid[j];if(A.e.contains(B.e)||B.e.contains(A.e))continue;
+    if(head&&head.contains(A.e)!==head.contains(B.e))continue;
+    const x=Math.min(A.b.right,B.b.right)-Math.max(A.b.left,B.b.left),y=Math.min(A.b.bottom,B.b.bottom)-Math.max(A.b.top,B.b.top);
+    if(x>2&&y>4)add(page,'OVERLAP',name(A.e)+' <> '+name(B.e),w);
+  }
+  if(w<=560)for(const e of doc.querySelectorAll('a,summary,button')){
+    if(!vis(e,win)||e.closest('.skip')||(e.closest('p,li,dd')&&win.getComputedStyle(e).display==='inline'))continue;
+    const h=e.getBoundingClientRect().height;if(h<43.5)add(page,'TAP AREA '+Math.round(h)+'px',name(e),w);
+  }
+}
+async function run(){
+  const css='::-webkit-scrollbar{display:none}html{scrollbar-width:none}';
+  for(const p of PAGES){
+    state.textContent='running '+p;await load(p);
+    const doc=f.contentDocument,st=doc.createElement('style');st.textContent=css;doc.head.append(st);
+    await doc.fonts.ready;
+    for(const im of doc.images){im.loading='eager'}await wait(250);
+    for(const im of doc.images)if(!im.naturalWidth)add(p,'BROKEN IMAGE',im.getAttribute('src'),'all');
+    for(const a of doc.querySelectorAll('a[href^="#"]'))if(!doc.getElementById(a.getAttribute('href').slice(1)))add(p,'DEAD ANCHOR',a.getAttribute('href'),'all');
+    if(doc.querySelectorAll('h1').length!==1)add(p,'H1 COUNT',String(doc.querySelectorAll('h1').length),'all');
+    doc.querySelectorAll('.faq details').forEach(d=>d.open=true);
+    for(const w of[...PHONE,...WIDE]){f.style.width=w+'px';await wait(30);check(p,w)}
+    const m=doc.querySelector('.mnav');
+    if(m)for(const[w,h]of[[320,568],[360,640],[390,844],[440,980],[640,360],[844,390]]){
+      f.style.width=w+'px';f.style.height=h+'px';m.open=true;await wait(40);
+      const n=m.querySelector('nav'),b=n.getBoundingClientRect();
+      if(b.bottom>h+1&&!(n.scrollHeight>n.clientHeight+1))add(p,'MENU CUT OFF, CANNOT SCROLL',Math.round(b.bottom-h)+'px hidden',w+'x'+h);
+      m.open=false}
+    f.style.height='800px';
+  }
+  // every single width, header and sideways scroll only
+  await load('/');const doc=f.contentDocument,win=f.contentWindow,st=doc.createElement('style');st.textContent=css;doc.head.append(st);await doc.fonts.ready;
+  for(let w=300;w<=1000;w++){f.style.width=w+'px';await wait(6);
+    const it=[...doc.querySelectorAll('header.top .wm,header.top .hcta,header.top .mnav summary,header.top nav.main')].filter(e=>vis(e,win)).map(e=>({e,b:e.matches('.wm')?textBox(e,doc):e.getBoundingClientRect()}));
+    for(let i=0;i<it.length;i++)for(let j=i+1;j<it.length;j++)if(it[i].b.right>it[j].b.left+1&&it[j].b.right>it[i].b.left+1)add('HEADER SWEEP','OVERLAP',name(it[i].e)+' <> '+name(it[j].e),w);
+    const c=doc.querySelector('.hcta');if(c&&vis(c,win)&&c.scrollWidth>c.clientWidth+1)add('HEADER SWEEP','BUTTON TEXT SPILLS',name(c),w);
+    if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)add('HEADER SWEEP','SIDEWAYS SCROLL','home',w)}
+  const lines=[...found].map(([k,v])=>k+'\n    at: '+(v.length>12?v[0]+' to '+v[v.length-1]+' ('+v.length+' widths)':v.join(', ')));
+  out.textContent=lines.length?lines.join('\n'):'NO PROBLEMS FOUND';state.textContent='DONE. '+found.size+' problems across '+PAGES.length+' pages'}
+run().catch(e=>{state.textContent='FAILED: '+e.message+' '+(e.stack||'')});
+</script></body></html>
